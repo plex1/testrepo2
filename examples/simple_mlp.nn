@@ -1,0 +1,10 @@
+network SimpleMLP {
+    data_width = 16;
+    acc_width = 32;
+
+    input name=input_data size=4;
+
+    dense name=fc1 outputs=8;
+    activation name=relu1 type=relu;
+    dense name=fc2 outputs=2;
+}
