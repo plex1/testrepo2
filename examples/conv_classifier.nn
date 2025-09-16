@@ -1,0 +1,13 @@
+network ConvClassifier {
+    clock name=core_clk;
+    reset name=core_rst;
+    data_width = 16;
+    acc_width = 32;
+
+    input name=feature_map dims=(1,8,8);
+
+    conv2d name=conv1 out_channels=2 kernel=(3,3) stride=(1,1) padding=1;
+    activation name=relu_conv type=relu;
+    maxpool2d name=pool1 pool=(2,2) stride=2;
+    dense name=head outputs=4;
+}
